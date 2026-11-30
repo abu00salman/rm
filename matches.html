@@ -201,36 +201,60 @@ dialog::backdrop{background:rgba(5,7,10,.55);backdrop-filter:blur(8px)}
    time: 24 ساعة بتوقيت السعودية · fav: true لإبراز المباراة
    s:[أهداف المضيف, أهداف الضيف] — النتيجة النهائية (اتركها null حتى تُعرف)
    كل يوم جديد: انقل جدول TODAY إلى أعلى ARCHIVE وأضف النتائج، ثم ضع جدول اليوم */
-const TODAY = {day:"2026-11-29", leagues:[
-  {id:"epl",name:"الدوري الإنجليزي",round:"الجولة 12",icon:"🦁",color:"#3d195b",matches:[
-    {home:"إيفرتون",away:"ليفربول",time:"15:00",ch:"beIN SPORTS",com:"خليل البلوشي"},
-    {home:"برايتون",away:"نيوكاسل",time:"17:05",ch:"beIN SPORTS",com:"أحمد البلوشي"},
-    {home:"فولهام",away:"بورنموث",time:"17:05",ch:"beIN SPORTS",com:"عامر الخوذيري"},
-    {home:"سندرلاند",away:"توتنهام",time:"17:05",ch:"beIN SPORTS",com:"حسن العيدروس"},
-    {home:"آرسنال",away:"مانشستر سيتي",time:"19:30",ch:"beIN SPORTS",com:"علي سعيد الكعبي",fav:true},
+const TODAY = {day:"2026-11-30", leagues:[
+  {id:"laliga",name:"الدوري الإسباني",round:"الجولة 14",icon:"🇪🇸",color:"#e8341c",matches:[
+    {home:"ريال سوسيداد",away:"إشبيلية",time:"23:00",ch:"beIN SPORTS 6",com:"محمد بركات"},
   ]},
   {id:"seriea",name:"الدوري الإيطالي",round:"الجولة 13",icon:"🇮🇹",color:"#1a73e8",matches:[
-    {home:"ساسولو",away:"نابولي",time:"17:00",ch:"STARZPLAY",com:"علي دراج"},
-    {home:"روما",away:"مونزا",time:"20:00",ch:"STARZPLAY",com:"خالد المديفر"},
-    {home:"كومو",away:"يوفنتوس",time:"22:45",ch:"STARZPLAY",com:"عبدالله الحربي"},
-  ]},
-  {id:"ligue1",name:"الدوري الفرنسي",round:"الجولة 12",icon:"🇫🇷",color:"#0b3d91",matches:[
-    {home:"ليون",away:"موناكو",time:"22:45",ch:"beIN SPORTS",com:"حسن العيدروس"},
-  ]},
-  {id:"laliga",name:"الدوري الإسباني",round:"الجولة 13",icon:"🇪🇸",color:"#e8341c",matches:[
-    {home:"لاكورونيا",away:"برشلونة",time:"18:15",ch:"beIN SPORTS",com:"عصام الشوالي"},
-    {home:"ريال سوسيداد",away:"إشبيلية",time:"23:00",ch:"beIN SPORTS",com:"محمد بركات"},
-  ]},
-  {id:"bundes",name:"الدوري الألماني",round:"الجولة 10",icon:"🇩🇪",color:"#d20515",matches:[
-    {home:"فرايبورغ",away:"لايبزيغ",time:"17:30",ch:"MBC",com:"أحمد النفيسة"},
-    {home:"بوروسيا دورتموند",away:"باير ليفركوزن",time:"21:30",ch:"MBC",com:"محمد حسين"},
+    {home:"ليتشي",away:"أتالانتا",time:"20:30",ch:"STARZPLAY",com:"أحمد الخير / عصام عبده"},
+    {home:"كالياري",away:"ميلان",time:"22:45",ch:"STARZPLAY",com:"عامر عبدالله / مشاري القرني"},
   ]},
   {id:"superlig",name:"الدوري التركي",round:"الجولة 13",icon:"🇹🇷",color:"#e30a17",matches:[
-    {home:"فنربخشة",away:"أرضروم",time:"19:00",ch:"beIN SPORTS",com:"محمد السعدي"},
+    {home:"جوزتيبي",away:"طرابزون سبور",time:"19:00",ch:"beIN SPORTS 2",com:"عامر الخوذيري"},
+    {home:"بشكتاش",away:"غلطة سراي",time:"21:00",ch:"beIN SPORTS 1",com:"جواد بدة",fav:true},
+  ]},
+  {id:"liganos",name:"الدوري البرتغالي الممتاز",round:"الجولة 12",icon:"🇵🇹",color:"#006a4e",matches:[
+    {home:"بنفيكا",away:"فاماليكاو",time:"23:15",ch:"شاشا",com:"محمد العتيبي"},
+  ]},
+  {id:"u17",name:"كأس العالم تحت 17 سنة",round:"دور الـ 32",icon:"🌍",color:"#8a1538",matches:[
+    {home:"إيطاليا",away:"طاجيكستان",time:"15:30",ch:"الكاس 6",com:"مصطفى ناظم"},
+    {home:"كرواتيا",away:"الأوروغواي",time:"15:30",ch:"الكاس 6",com:"أحمد المعمري"},
+    {home:"البرازيل",away:"موزمبيق",time:"16:00",ch:"الكاس 6",com:"منتصر الأزهري"},
+    {home:"بلجيكا",away:"السعودية",time:"16:30",ch:"الكاس 6",com:"سمير المعيرفي",fav:true},
+    {home:"المكسيك",away:"الأرجنتين",time:"18:00",ch:"الكاس 6",com:"سمير اليعقوبي"},
+    {home:"إسبانيا",away:"أوزبكستان",time:"18:30",ch:"الكاس 6",com:"هيكل الصغير"},
+    {home:"تشيلي",away:"المغرب",time:"18:30",ch:"الكاس 6",com:"خليل البلوشي"},
   ]},
 ]};
 /* 🗄️ الأرشيف — الأحدث أولًا */
 const ARCHIVE = [
+ {day:"2026-11-29", leagues:[
+  {id:"epl",name:"الدوري الإنجليزي",round:"الجولة 12",icon:"🦁",color:"#3d195b",matches:[
+    {home:"إيفرتون",away:"ليفربول",time:"15:00",ch:"beIN SPORTS",com:"خليل البلوشي",s:[1,1]},
+    {home:"برايتون",away:"نيوكاسل",time:"17:05",ch:"beIN SPORTS",com:"أحمد البلوشي",s:[0,1]},
+    {home:"فولهام",away:"بورنموث",time:"17:05",ch:"beIN SPORTS",com:"عامر الخوذيري",s:null},
+    {home:"سندرلاند",away:"توتنهام",time:"17:05",ch:"beIN SPORTS",com:"حسن العيدروس",s:[0,2]},
+    {home:"آرسنال",away:"مانشستر سيتي",time:"19:30",ch:"beIN SPORTS",com:"علي سعيد الكعبي",fav:true,s:[2,2]},
+  ]},
+  {id:"seriea",name:"الدوري الإيطالي",round:"الجولة 13",icon:"🇮🇹",color:"#1a73e8",matches:[
+    {home:"ساسولو",away:"نابولي",time:"17:00",ch:"STARZPLAY",com:"علي دراج",s:null},
+    {home:"روما",away:"مونزا",time:"20:00",ch:"STARZPLAY",com:"خالد المديفر",s:null},
+    {home:"كومو",away:"يوفنتوس",time:"22:45",ch:"STARZPLAY",com:"عبدالله الحربي",s:null},
+  ]},
+  {id:"ligue1",name:"الدوري الفرنسي",round:"الجولة 12",icon:"🇫🇷",color:"#0b3d91",matches:[
+    {home:"ليون",away:"موناكو",time:"22:45",ch:"beIN SPORTS",com:"حسن العيدروس",s:null},
+  ]},
+  {id:"laliga",name:"الدوري الإسباني",round:"الجولة 13",icon:"🇪🇸",color:"#e8341c",matches:[
+    {home:"لاكورونيا",away:"برشلونة",time:"18:15",ch:"beIN SPORTS",com:"عصام الشوالي",s:[1,5]},
+  ]},
+  {id:"bundes",name:"الدوري الألماني",round:"الجولة 10",icon:"🇩🇪",color:"#d20515",matches:[
+    {home:"فرايبورغ",away:"لايبزيغ",time:"17:30",ch:"MBC",com:"أحمد النفيسة",s:null},
+    {home:"بوروسيا دورتموند",away:"باير ليفركوزن",time:"21:30",ch:"MBC",com:"محمد حسين",s:null},
+  ]},
+  {id:"superlig",name:"الدوري التركي",round:"الجولة 13",icon:"🇹🇷",color:"#e30a17",matches:[
+    {home:"فنربخشة",away:"أرضروم",time:"19:00",ch:"beIN SPORTS",com:"محمد السعدي",s:null},
+  ]},
+]},
  {day:"2026-11-28", leagues:[
   {id:"spl",name:"دوري روشن السعودي",round:"الجولة 13",icon:"🇸🇦",color:"#1b8a5a",matches:[
     {home:"الحزم",away:"النصر",time:"15:15",ch:"ثمانية",com:"فارس عوض",s:null},
@@ -238,8 +262,8 @@ const ARCHIVE = [
     {home:"الأهلي",away:"التعاون",time:"20:30",ch:"ثمانية",com:"فارس عوض",s:null},
   ]},
   {id:"epl",name:"الدوري الإنجليزي",round:"الجولة 12",icon:"🦁",color:"#3d195b",matches:[
-    {home:"مانشستر يونايتد",away:"برينتفورد",time:"18:00",ch:"beIN SPORTS 1",com:"عبدالله الغامدي",s:null},
-    {home:"ليدز يونايتد",away:"كوفنتري سيتي",time:"18:00",ch:"beIN SPORTS 6",com:"منتصر الأزهري",s:null},
+    {home:"مانشستر يونايتد",away:"برينتفورد",time:"18:00",ch:"beIN SPORTS 1",com:"عبدالله الغامدي",s:[0,4]},
+    {home:"ليدز يونايتد",away:"كوفنتري سيتي",time:"18:00",ch:"beIN SPORTS 6",com:"منتصر الأزهري",s:[3,0]},
     {home:"إبسويتش",away:"أستون فيلا",time:"20:30",ch:"beIN SPORTS 1",com:"أحمد البلوشي",s:null},
   ]},
   {id:"laliga",name:"الدوري الإسباني",round:"الجولة 14",icon:"🇪🇸",color:"#e8341c",matches:[
@@ -371,7 +395,7 @@ const ARCHIVE = [
 ];
 let DAY = TODAY.day, LEAGUES = TODAY.leagues, VIEW = 0; // 0 = اليوم، 1.. = أيام الأرشيف
 /* الاسم الإنجليزي لجلب الشعار تلقائيًا — أو local:مسار_صورة لشعار محلي */
-const LOGOS = {"الهلال": "local:logos/alhilal.jpg", "نفتشي": "local:logos/neftchi.svg", "الشمال": "local:logos/alshamal.svg", "الأهلي": "local:logos/alahli.svg", "العين": "local:logos/alain.svg", "استقلال": "local:logos/esteghlal.svg", "تراكتور": "local:logos/tractor.svg", "الوصل": "local:logos/alwasl.svg", "الاتحاد": "local:logos/alittihad.svg", "باختاكور": "local:logos/pakhtakor.svg", "القوة الجوية": "local:logos/alquwa.svg", "الغرافة": "local:logos/algharafa.svg", "برينتفورد": "local:logos/brentford.png", "إيفرتون": "local:logos/everton.png", "ليفانتي": "local:logos/levante.png", "التشي": "local:logos/elche.png", "مونزا": "local:logos/monza.png", "فيورنتينا": "local:logos/fiorentina.png", "شباب الأهلي": "local:logos/shababahli.svg", "القادسية": "local:logos/qadsiah.svg", "النصر": "local:logos/alnassr.svg", "السد": "local:logos/alsadd.svg", "غلطة سراي": "local:logos/galatasaray.png", "أستون فيلا": "local:logos/astonvilla.png", "بودو / غليمت": "local:logos/bodo.png", "لاسك لينتس": "local:logos/lask.png", "ريال مدريد": "local:logos/realmadrid.png", "أيندهوفن": "local:logos/psv.png", "مانشستر سيتي": "local:logos/mancity.png", "نابولي": "local:logos/napoli.png", "آرسنال": "local:logos/arsenal.png", "بوروسيا دورتموند": "local:logos/dortmund.png", "كومو": "local:logos/como.png", "أيك أثينا": "local:logos/aek.png", "فينورد": "local:logos/feyenoord.png", "بورتو": "local:logos/porto.png", "لايبزيغ": "local:logos/leipzig.png", "لانس": "local:logos/lens.png", "سلوفان": "local:logos/slovan.svg", "ريال بيتيس": "local:logos/betis.png", "إيست بنغال": "local:logos/eastbengal.svg", "الحسين": "local:logos/alhussein.svg", "الشرطة": "local:logos/alshorta.svg", "الزوراء": "local:logos/alzawraa.svg", "عجمان": "local:logos/ajman.svg", "الاتفاق": "local:logos/ettifaq.svg", "الدحيل": "local:logos/duhail.svg", "نيوم": "local:logos/neom.svg", "الفتح": "local:logos/fateh.svg", "الرياض": "local:logos/alriyadh.svg", "أبها": "local:logos/abha.svg", "الشباب": "local:logos/alshabab.svg", "كايرات": "local:logos/kairat.svg", "ميالبي": "local:logos/mjallby.svg", "أياكس أمستردام": "local:logos/ajax.png", "ثون": "local:logos/thun.png", "برايتون": "local:logos/brighton.png", "كرايوفا": "local:logos/craiova.png", "إيبيريا": "local:logos/iberia.svg", "خيتافي": "local:logos/getafe.png", "فرايبورغ": "local:logos/freiburg.png", "تفينتي أنشخيده": "local:logos/twente.png", "بوراك": "local:logos/borac.svg", "أتالانتا": "local:logos/atalanta.png", "سسكا صوفيا": "local:logos/cskasofia.svg", "طرابزون سبور": "local:logos/trabzonspor.png", "أولمبياكوس": "local:logos/olympiacos.svg", "ميلان": "local:logos/milan.png", "مارسيليا": "local:logos/marseille.png", "ليفسكي": "local:logos/levski.svg", "فيكتوريا بيلزن": "local:logos/plzen.png", "بنفيكا": "local:logos/benfica.png", "دينامو زغرب": "local:logos/dinamozagreb.svg", "باير ليفركوزن": "local:logos/leverkusen.png", "سالزبورغ": "local:logos/salzburg.png", "أرارات أرمينيا": "local:logos/ararat.svg", "سيلتا فيغو": "local:logos/celta.png", "بورنموث": "local:logos/bournemouth.png", "يوفنتوس": "local:logos/juventus.png", "ليون": "local:logos/lyon.png", "ليلستروم": "local:logos/lillestrom.png", "سبارتا براغ": "local:logos/sparta.png", "ألكمار": "local:logos/az.png", "كريستال بالاس": "local:logos/palace.png", "ريال سوسيداد": "local:logos/sociedad.png", "سندرلاند": "local:logos/sunderland.png", "بياليستوك": "local:logos/jagiellonia.svg", "هوفنهايم": "local:logos/hoffenheim.png", "شتورم غراتس": "local:logos/sturm.svg", "تورينسي": "local:logos/torreense.svg", "سيلتك": "local:logos/celtic.svg", "نيميخن": "local:logos/nec.png", "رين": "local:logos/rennes.svg", "أوفي كريت": "local:logos/ofi.svg", "أندرلخت": "local:logos/anderlecht.svg", "الخلود": "local:logos/kholood.svg", "الخليج": "local:logos/khaleej.svg", "الفيحاء": "local:logos/fayha.svg", "نوتنغهام": "local:logos/forest.svg", "تشيلسي": "local:logos/chelsea.svg", "راسينغ": "local:logos/racing.svg", "بريست": "local:logos/brest.svg", "باريس إف سي": "local:logos/parisfc.svg", "فيردر بريمن": "local:logos/werder.svg", "مونشنغلادباخ": "local:logos/gladbach.svg", "فينيزيا": "local:logos/venezia.svg", "بولونيا": "local:logos/bologna.svg", "نيقوسيا": "local:logos/omonia.svg", "الحزم": "local:logos/hazem.svg", "التعاون": "local:logos/taawoun.svg", "مانشستر يونايتد": "local:logos/manutd.svg", "ليدز يونايتد": "local:logos/leeds.svg", "كوفنتري سيتي": "local:logos/coventry.svg", "إبسويتش": "local:logos/ipswich.svg", "رايو فاليكانو": "local:logos/rayo.svg", "أتلتيك بلباو": "local:logos/athletic.png", "إلتشي": "local:logos/elche.png", "أتلتيكو مدريد": "local:logos/atletico.svg", "ألافيس": "local:logos/alaves.svg", "فروسينوني": "local:logos/frosinone.svg", "بارما": "local:logos/parma.svg", "تورينو": "local:logos/torino.svg", "لاتسيو": "local:logos/lazio.svg", "إنتر ميلان": "local:logos/inter.svg", "جنوى": "local:logos/genoa.svg", "هامبورغ": "local:logos/hamburg.svg", "بايرن ميونخ": "local:logos/bayern.svg", "ماينتس": "local:logos/mainz.svg", "يونيون برلين": "local:logos/union.svg", "بادربورن": "local:logos/paderborn.svg", "شالكه": "local:logos/schalke.svg", "شتوتغارت": "local:logos/stuttgart.svg", "فرانكفورت": "local:logos/frankfurt.svg", "أنجيه": "local:logos/angers.svg", "باريس سان جيرمان": "local:logos/psg.svg", "لوريان": "local:logos/lorient.svg", "لومان": "local:logos/lemans.svg", "ليل": "local:logos/lille.svg", "بالميراس": "local:logos/palmeiras.svg", "استوديانتس": "local:logos/estudiantes.svg", "ليفربول": "local:logos/liverpool.svg", "نيوكاسل": "local:logos/newcastle.svg", "فولهام": "local:logos/fulham.svg", "توتنهام": "local:logos/tottenham.svg", "ساسولو": "local:logos/sassuolo.svg", "روما": "local:logos/roma.svg", "موناكو": "local:logos/monaco.svg", "لاكورونيا": "local:logos/deportivo.svg", "برشلونة": "local:logos/barcelona.svg", "إشبيلية": "local:logos/sevilla.svg", "فنربخشة": "local:logos/fenerbahce.svg", "أرضروم": "local:logos/erzurum.svg"};
+const LOGOS = {"الهلال": "local:logos/alhilal.jpg", "نفتشي": "local:logos/neftchi.svg", "الشمال": "local:logos/alshamal.svg", "الأهلي": "local:logos/alahli.svg", "العين": "local:logos/alain.svg", "استقلال": "local:logos/esteghlal.svg", "تراكتور": "local:logos/tractor.svg", "الوصل": "local:logos/alwasl.svg", "الاتحاد": "local:logos/alittihad.svg", "باختاكور": "local:logos/pakhtakor.svg", "القوة الجوية": "local:logos/alquwa.svg", "الغرافة": "local:logos/algharafa.svg", "برينتفورد": "local:logos/brentford.png", "إيفرتون": "local:logos/everton.png", "ليفانتي": "local:logos/levante.png", "التشي": "local:logos/elche.png", "مونزا": "local:logos/monza.png", "فيورنتينا": "local:logos/fiorentina.png", "شباب الأهلي": "local:logos/shababahli.svg", "القادسية": "local:logos/qadsiah.svg", "النصر": "local:logos/alnassr.svg", "السد": "local:logos/alsadd.svg", "غلطة سراي": "local:logos/galatasaray.png", "أستون فيلا": "local:logos/astonvilla.png", "بودو / غليمت": "local:logos/bodo.png", "لاسك لينتس": "local:logos/lask.png", "ريال مدريد": "local:logos/realmadrid.png", "أيندهوفن": "local:logos/psv.png", "مانشستر سيتي": "local:logos/mancity.png", "نابولي": "local:logos/napoli.png", "آرسنال": "local:logos/arsenal.png", "بوروسيا دورتموند": "local:logos/dortmund.png", "كومو": "local:logos/como.png", "أيك أثينا": "local:logos/aek.png", "فينورد": "local:logos/feyenoord.png", "بورتو": "local:logos/porto.png", "لايبزيغ": "local:logos/leipzig.png", "لانس": "local:logos/lens.png", "سلوفان": "local:logos/slovan.svg", "ريال بيتيس": "local:logos/betis.png", "إيست بنغال": "local:logos/eastbengal.svg", "الحسين": "local:logos/alhussein.svg", "الشرطة": "local:logos/alshorta.svg", "الزوراء": "local:logos/alzawraa.svg", "عجمان": "local:logos/ajman.svg", "الاتفاق": "local:logos/ettifaq.svg", "الدحيل": "local:logos/duhail.svg", "نيوم": "local:logos/neom.svg", "الفتح": "local:logos/fateh.svg", "الرياض": "local:logos/alriyadh.svg", "أبها": "local:logos/abha.svg", "الشباب": "local:logos/alshabab.svg", "كايرات": "local:logos/kairat.svg", "ميالبي": "local:logos/mjallby.svg", "أياكس أمستردام": "local:logos/ajax.png", "ثون": "local:logos/thun.png", "برايتون": "local:logos/brighton.png", "كرايوفا": "local:logos/craiova.png", "إيبيريا": "local:logos/iberia.svg", "خيتافي": "local:logos/getafe.png", "فرايبورغ": "local:logos/freiburg.png", "تفينتي أنشخيده": "local:logos/twente.png", "بوراك": "local:logos/borac.svg", "أتالانتا": "local:logos/atalanta.png", "سسكا صوفيا": "local:logos/cskasofia.svg", "طرابزون سبور": "local:logos/trabzonspor.png", "أولمبياكوس": "local:logos/olympiacos.svg", "ميلان": "local:logos/milan.png", "مارسيليا": "local:logos/marseille.png", "ليفسكي": "local:logos/levski.svg", "فيكتوريا بيلزن": "local:logos/plzen.png", "بنفيكا": "local:logos/benfica.png", "دينامو زغرب": "local:logos/dinamozagreb.svg", "باير ليفركوزن": "local:logos/leverkusen.png", "سالزبورغ": "local:logos/salzburg.png", "أرارات أرمينيا": "local:logos/ararat.svg", "سيلتا فيغو": "local:logos/celta.png", "بورنموث": "local:logos/bournemouth.png", "يوفنتوس": "local:logos/juventus.png", "ليون": "local:logos/lyon.png", "ليلستروم": "local:logos/lillestrom.png", "سبارتا براغ": "local:logos/sparta.png", "ألكمار": "local:logos/az.png", "كريستال بالاس": "local:logos/palace.png", "ريال سوسيداد": "local:logos/sociedad.png", "سندرلاند": "local:logos/sunderland.png", "بياليستوك": "local:logos/jagiellonia.svg", "هوفنهايم": "local:logos/hoffenheim.png", "شتورم غراتس": "local:logos/sturm.svg", "تورينسي": "local:logos/torreense.svg", "سيلتك": "local:logos/celtic.svg", "نيميخن": "local:logos/nec.png", "رين": "local:logos/rennes.svg", "أوفي كريت": "local:logos/ofi.svg", "أندرلخت": "local:logos/anderlecht.svg", "الخلود": "local:logos/kholood.svg", "الخليج": "local:logos/khaleej.svg", "الفيحاء": "local:logos/fayha.svg", "نوتنغهام": "local:logos/forest.svg", "تشيلسي": "local:logos/chelsea.svg", "راسينغ": "local:logos/racing.svg", "بريست": "local:logos/brest.svg", "باريس إف سي": "local:logos/parisfc.svg", "فيردر بريمن": "local:logos/werder.svg", "مونشنغلادباخ": "local:logos/gladbach.svg", "فينيزيا": "local:logos/venezia.svg", "بولونيا": "local:logos/bologna.svg", "نيقوسيا": "local:logos/omonia.svg", "الحزم": "local:logos/hazem.svg", "التعاون": "local:logos/taawoun.svg", "مانشستر يونايتد": "local:logos/manutd.svg", "ليدز يونايتد": "local:logos/leeds.svg", "كوفنتري سيتي": "local:logos/coventry.svg", "إبسويتش": "local:logos/ipswich.svg", "رايو فاليكانو": "local:logos/rayo.svg", "أتلتيك بلباو": "local:logos/athletic.png", "إلتشي": "local:logos/elche.png", "أتلتيكو مدريد": "local:logos/atletico.svg", "ألافيس": "local:logos/alaves.svg", "فروسينوني": "local:logos/frosinone.svg", "بارما": "local:logos/parma.svg", "تورينو": "local:logos/torino.svg", "لاتسيو": "local:logos/lazio.svg", "إنتر ميلان": "local:logos/inter.svg", "جنوى": "local:logos/genoa.svg", "هامبورغ": "local:logos/hamburg.svg", "بايرن ميونخ": "local:logos/bayern.svg", "ماينتس": "local:logos/mainz.svg", "يونيون برلين": "local:logos/union.svg", "بادربورن": "local:logos/paderborn.svg", "شالكه": "local:logos/schalke.svg", "شتوتغارت": "local:logos/stuttgart.svg", "فرانكفورت": "local:logos/frankfurt.svg", "أنجيه": "local:logos/angers.svg", "باريس سان جيرمان": "local:logos/psg.svg", "لوريان": "local:logos/lorient.svg", "لومان": "local:logos/lemans.svg", "ليل": "local:logos/lille.svg", "بالميراس": "local:logos/palmeiras.svg", "استوديانتس": "local:logos/estudiantes.svg", "ليفربول": "local:logos/liverpool.svg", "نيوكاسل": "local:logos/newcastle.svg", "فولهام": "local:logos/fulham.svg", "توتنهام": "local:logos/tottenham.svg", "ساسولو": "local:logos/sassuolo.svg", "روما": "local:logos/roma.svg", "موناكو": "local:logos/monaco.svg", "لاكورونيا": "local:logos/deportivo.svg", "برشلونة": "local:logos/barcelona.svg", "إشبيلية": "local:logos/sevilla.svg", "فنربخشة": "local:logos/fenerbahce.svg", "أرضروم": "local:logos/erzurum.svg", "ليتشي": "local:logos/lecce.svg", "كالياري": "local:logos/cagliari.svg", "بشكتاش": "local:logos/besiktas.png", "فاماليكاو": "local:logos/famalicao.svg", "إيطاليا": "local:logos/nt-italy.svg", "طاجيكستان": "local:logos/nt-tajikistan.svg", "كرواتيا": "local:logos/nt-croatia.svg", "الأوروغواي": "local:logos/nt-uruguay.svg", "البرازيل": "local:logos/nt-brazil.svg", "موزمبيق": "local:logos/nt-mozambique.svg", "بلجيكا": "local:logos/nt-belgium.svg", "السعودية": "local:logos/nt-saudi.svg", "المكسيك": "local:logos/nt-mexico.svg", "الأرجنتين": "local:logos/nt-argentina.svg", "إسبانيا": "local:logos/nt-spain.svg", "أوزبكستان": "local:logos/nt-uzbekistan.svg", "تشيلي": "local:logos/nt-chile.svg", "المغرب": "local:logos/nt-morocco.svg"};
 const MATCH_MIN = 115; // مدة المباراة التقريبية بالدقائق
 /* 🌐 مصادر بث عامة مرخّصة يراها كل الزوار (HLS ‎.m3u8 عبر https فقط)
    المفتاح: اسم القناة كما في ch، أو "الفريق المضيف|الفريق الضيف" لمباراة بعينها.
@@ -429,9 +453,9 @@ function card(m,i){
   const badge=st==="live"?'<span class="badge b-live"><i></i>مباشر</span>':st==="end"?'<span class="badge b-end">انتهت</span>':'<span class="badge b-up">لم تبدأ</span>';
   return`<article class="match glass ${m.fav?"fav":""}" style="animation-delay:${i*40}ms">
     <div class="row">
-      <div class="team ${res[0]}">${crest(m.home)}<span>${esc(m.home)}${m.fav&&/الهلال|ريال مدريد/.test(m.home)?" ⭐":""}</span></div>
+      <div class="team ${res[0]}">${crest(m.home)}<span>${esc(m.home)}${m.fav&&/الهلال|ريال مدريد|السعودية/.test(m.home)?" ⭐":""}</span></div>
       <div class="mid">${done?`<div class="score">${m.s[0]}<i>–</i>${m.s[1]}</div><span class="badge b-ft">انتهت · ${t}${p}</span>`:VIEW&&st==="end"?`<div class="score"><span class="tbd">– : –</span></div><span class="badge b-ft">بانتظار النتيجة</span>`:`<div class="time">${t}<small>${p}</small></div>${badge}`}${st==="up"?`<span class="countdown">${left(m)}</span>`:""}</div>
-      <div class="team ${res[1]}">${crest(m.away)}<span>${esc(m.away)}${m.fav&&/الهلال|ريال مدريد/.test(m.away)?" ⭐":""}</span></div>
+      <div class="team ${res[1]}">${crest(m.away)}<span>${esc(m.away)}${m.fav&&/الهلال|ريال مدريد|السعودية/.test(m.away)?" ⭐":""}</span></div>
     </div>
     <div class="meta"><span class="pill ch">${ICON.tv}<span class="${/[a-z]/i.test(m.ch)?"en":""}">${esc(m.ch)}</span></span><span class="pill">${ICON.mic}${esc(m.com)}</span>${sourceFor(m)&&st!=="end"?`<button class="watch" data-key="${esc(keyOf(m))}">${ICON.play}مشاهدة</button>`:""}</div>
   </article>`;
