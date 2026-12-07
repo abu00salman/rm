@@ -121,6 +121,16 @@ html[data-theme="mono"] .days button.on{color:#EFEEEA}
 .recap{border-radius:20px;padding:14px 16px;margin:14px 0 4px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .recap b{display:block;font:700 20px Inter}
 .recap span{font-size:12px;color:var(--text2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.tools button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 10px;border-radius:16px;border:1px solid var(--gborder2);background:var(--glass);color:var(--text);font:600 13.5px inherit;font-family:inherit;cursor:pointer;transition:transform .2s}
+.tools button:active{transform:scale(.97)}
+.tools svg{width:16px;height:16px;flex:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:13.5px;opacity:0;transition:all .3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.pill.official{color:var(--accent);text-decoration:none;font-weight:600}
+.sitecard{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 8px;padding:14px 22px;border-radius:20px;text-decoration:none;color:var(--text);font-weight:700;font-size:15px;width:max-content;max-width:100%}
+.sitecard span{font:700 15px Inter;color:var(--accent);direction:ltr}
+@media print{header,.tools,.days,.chips,.toast,.sitecard,.meta button{display:none!important}body{background:#fff!important}}
 .empty{text-align:center;color:var(--text2);padding:40px 10px;border-radius:24px}
 footer{text-align:center;color:var(--text2);font-size:13px;padding:10px 0 40px}
 footer a{color:var(--accent);text-decoration:none;font-weight:600}
@@ -172,12 +182,19 @@ dialog::backdrop{background:rgba(5,7,10,.55);backdrop-filter:blur(8px)}
     <div class="stat glass"><b id="sUp">0</b><span>قادمة</span></div>
   </div>
 
+  <div class="tools">
+    <button id="tShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button>
+    <button id="tCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ الجدول</button>
+    <button id="tSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>حفظ صورة</button>
+  </div>
   <div id="banner"></div>
   <div id="recap"></div>
   <div class="chips" id="chips" role="tablist"></div>
   <div id="list"></div>
 </main>
-<footer>التوقيت بتوقيت مكة المكرمة · <a href="./">abu00salman.com</a></footer>
+<a class="sitecard glass" href="https://abu00salman.com/">🌐 زر موقعي <span>abu00salman.com</span></a>
+<footer>التوقيت بتوقيت مكة المكرمة · <a href="https://abu00salman.com/">abu00salman.com</a></footer>
+<div class="toast" id="toast"></div>
 
 <!-- لوحة الإدارة الخاصة: تفتح بإضافة #admin للرابط. كل ما فيها يُحفظ على هذا الجهاز فقط (IndexedDB) ولا يُرفع لأي مكان -->
 <dialog id="admin"><div class="panel glass">
@@ -201,31 +218,51 @@ dialog::backdrop{background:rgba(5,7,10,.55);backdrop-filter:blur(8px)}
    time: 24 ساعة بتوقيت السعودية · fav: true لإبراز المباراة
    s:[أهداف المضيف, أهداف الضيف] — النتيجة النهائية (اتركها null حتى تُعرف)
    كل يوم جديد: انقل جدول TODAY إلى أعلى ARCHIVE وأضف النتائج، ثم ضع جدول اليوم */
-const TODAY = {day:"2026-12-04", leagues:[
-  {id:"spl",name:"دوري روشن السعودي",round:"الجولة 14",icon:"🇸🇦",color:"#1b8a5a",matches:[
-    {home:"نيوم",away:"الخلود",time:"15:40",ch:"ثمانية",com:"مشعل الشمري"},
-    {home:"الخليج",away:"الاتحاد",time:"15:55",ch:"ثمانية",com:"راشد الدوسري"},
-    {home:"الأهلي",away:"الفيصلي",time:"18:15",ch:"ثمانية",com:"سعد يحيى"},
-    {home:"النصر",away:"القادسية",time:"20:30",ch:"ثمانية",com:"مدحت شلبي"},
+const TODAY = {day:"2026-12-07", leagues:[
+  {id:"acle",name:"دوري أبطال آسيا للنخبة",round:"الدوري — الجولة 6",icon:"🏆",color:"#7b5cd6",matches:[
+    {home:"باختاكور",away:"تراكتور",time:"16:45",ch:"beIN SPORTS 2",com:"محمد نضال / سعود الـ…"},
+    {home:"القادسية",away:"الشمال",time:"19:00",ch:"beIN SPORTS 1",com:"علي سعيد الكعبي / خالد الـ…"},
+    {home:"الوصل",away:"الاتحاد",time:"19:00",ch:"beIN SPORTS 2",com:"أحمد البلوشي / سمير اليعقوبي"},
+    {home:"استقلال",away:"نفتشي",time:"21:15",ch:"beIN SPORTS 3",com:"عامر الخوذيري / منتصر الأزهري"},
+    {home:"الهلال",away:"العين",time:"21:15",ch:"beIN SPORTS 1",com:"حسن العيدروس / خليل البلوشي",fav:true},
+    {home:"السد",away:"القوة الجوية",time:"21:15",ch:"beIN SPORTS 2",com:"عبدالله الغامدي / أحمد الطيب"},
+  ]},
+  {id:"spl",name:"دوري روشن السعودي",round:"الجولة 10",icon:"🇸🇦",color:"#1b8a5a",matches:[
+    {home:"أبها",away:"الخلود",time:"16:40",ch:"ثمانية",com:"—"},
   ]},
   {id:"seriea",name:"الدوري الإيطالي",round:"الجولة 14",icon:"🇮🇹",color:"#1a73e8",matches:[
-    {home:"بولونيا",away:"روما",time:"22:45",ch:"STARZPLAY",com:"عيسى الحربين"},
-  ]},
-  {id:"ligue1",name:"الدوري الفرنسي",round:"الجولة 13",icon:"🇫🇷",color:"#0b3d91",matches:[
-    {home:"تولوز",away:"باريس سان جيرمان",time:"22:45",ch:"beIN SPORTS 1",com:"حسن العيدروس"},
-  ]},
-  {id:"bundes",name:"الدوري الألماني",round:"الجولة 12",icon:"🇩🇪",color:"#d20515",matches:[
-    {home:"بايرن ميونخ",away:"بادربورن",time:"22:30",ch:"شاهد",com:"محمد حسين"},
+    {home:"فينيزيا",away:"ساسولو",time:"20:30",ch:"STARZPLAY",com:"فيصل الهندي"},
+    {home:"فيورنتينا",away:"كالياري",time:"22:45",ch:"STARZPLAY",com:"أحمد الخير / إبراهيم الهشال"},
   ]},
   {id:"laliga",name:"الدوري الإسباني",round:"الجولة 15",icon:"🇪🇸",color:"#e8341c",matches:[
-    {home:"ألافيس",away:"إسبانيول",time:"23:00",ch:"beIN SPORTS 3",com:"عبدالله الغامدي"},
-  ]},
-  {id:"cafcl",name:"دوري أبطال أفريقيا",round:"الجولة 2",icon:"🌍",color:"#0e7a3a",matches:[
-    {home:"مولودية الجزائر",away:"الزمالك",time:"22:00",ch:"beIN SPORTS 2",com:"خليل البلوشي"},
+    {home:"إشبيلية",away:"ملقا",time:"23:00",ch:"beIN SPORTS 4",com:"أحمد فؤاد"},
   ]},
 ]};
 /* 🗄️ الأرشيف — الأحدث أولًا */
 const ARCHIVE = [
+ {day:"2026-12-04", leagues:[
+  {id:"spl",name:"دوري روشن السعودي",round:"الجولة 14",icon:"🇸🇦",color:"#1b8a5a",matches:[
+    {home:"نيوم",away:"الخلود",time:"15:40",ch:"ثمانية",com:"مشعل الشمري",s:null},
+    {home:"الخليج",away:"الاتحاد",time:"15:55",ch:"ثمانية",com:"راشد الدوسري",s:null},
+    {home:"الأهلي",away:"الفيصلي",time:"18:15",ch:"ثمانية",com:"سعد يحيى",s:null},
+    {home:"النصر",away:"القادسية",time:"20:30",ch:"ثمانية",com:"مدحت شلبي",s:null},
+  ]},
+  {id:"seriea",name:"الدوري الإيطالي",round:"الجولة 14",icon:"🇮🇹",color:"#1a73e8",matches:[
+    {home:"بولونيا",away:"روما",time:"22:45",ch:"STARZPLAY",com:"عيسى الحربين",s:null},
+  ]},
+  {id:"ligue1",name:"الدوري الفرنسي",round:"الجولة 13",icon:"🇫🇷",color:"#0b3d91",matches:[
+    {home:"تولوز",away:"باريس سان جيرمان",time:"22:45",ch:"beIN SPORTS 1",com:"حسن العيدروس",s:[0,2]},
+  ]},
+  {id:"bundes",name:"الدوري الألماني",round:"الجولة 12",icon:"🇩🇪",color:"#d20515",matches:[
+    {home:"بايرن ميونخ",away:"بادربورن",time:"22:30",ch:"شاهد",com:"محمد حسين",s:[1,0]},
+  ]},
+  {id:"laliga",name:"الدوري الإسباني",round:"الجولة 15",icon:"🇪🇸",color:"#e8341c",matches:[
+    {home:"ألافيس",away:"إسبانيول",time:"23:00",ch:"beIN SPORTS 3",com:"عبدالله الغامدي",s:null},
+  ]},
+  {id:"cafcl",name:"دوري أبطال أفريقيا",round:"الجولة 2",icon:"🌍",color:"#0e7a3a",matches:[
+    {home:"مولودية الجزائر",away:"الزمالك",time:"22:00",ch:"beIN SPORTS 2",com:"خليل البلوشي",s:null},
+  ]},
+]},
  {day:"2026-12-03", leagues:[
   {id:"spl",name:"دوري روشن السعودي",round:"الجولة 14",icon:"🇸🇦",color:"#1b8a5a",matches:[
     {home:"الشباب",away:"الاتفاق",time:"17:40",ch:"ثمانية",com:"جعفر الصليح",s:[1,0]},
@@ -437,7 +474,7 @@ const ARCHIVE = [
 ];
 let DAY = TODAY.day, LEAGUES = TODAY.leagues, VIEW = 0; // 0 = اليوم، 1.. = أيام الأرشيف
 /* الاسم الإنجليزي لجلب الشعار تلقائيًا — أو local:مسار_صورة لشعار محلي */
-const LOGOS = {"الهلال": "local:logos/alhilal.jpg", "نفتشي": "local:logos/neftchi.svg", "الشمال": "local:logos/alshamal.svg", "الأهلي": "local:logos/alahli.svg", "العين": "local:logos/alain.svg", "استقلال": "local:logos/esteghlal.svg", "تراكتور": "local:logos/tractor.svg", "الوصل": "local:logos/alwasl.svg", "الاتحاد": "local:logos/alittihad.svg", "باختاكور": "local:logos/pakhtakor.svg", "القوة الجوية": "local:logos/alquwa.svg", "الغرافة": "local:logos/algharafa.svg", "برينتفورد": "local:logos/brentford.png", "إيفرتون": "local:logos/everton.png", "ليفانتي": "local:logos/levante.png", "التشي": "local:logos/elche.png", "مونزا": "local:logos/monza.png", "فيورنتينا": "local:logos/fiorentina.png", "شباب الأهلي": "local:logos/shababahli.svg", "القادسية": "local:logos/qadsiah.svg", "النصر": "local:logos/alnassr.svg", "السد": "local:logos/alsadd.svg", "غلطة سراي": "local:logos/galatasaray.png", "أستون فيلا": "local:logos/astonvilla.png", "بودو / غليمت": "local:logos/bodo.png", "لاسك لينتس": "local:logos/lask.png", "ريال مدريد": "local:logos/realmadrid.png", "أيندهوفن": "local:logos/psv.png", "مانشستر سيتي": "local:logos/mancity.png", "نابولي": "local:logos/napoli.png", "آرسنال": "local:logos/arsenal.png", "بوروسيا دورتموند": "local:logos/dortmund.png", "كومو": "local:logos/como.png", "أيك أثينا": "local:logos/aek.png", "فينورد": "local:logos/feyenoord.png", "بورتو": "local:logos/porto.png", "لايبزيغ": "local:logos/leipzig.png", "لانس": "local:logos/lens.png", "سلوفان": "local:logos/slovan.svg", "ريال بيتيس": "local:logos/betis.png", "إيست بنغال": "local:logos/eastbengal.svg", "الحسين": "local:logos/alhussein.svg", "الشرطة": "local:logos/alshorta.svg", "الزوراء": "local:logos/alzawraa.svg", "عجمان": "local:logos/ajman.svg", "الاتفاق": "local:logos/ettifaq.svg", "الدحيل": "local:logos/duhail.svg", "نيوم": "local:logos/neom.svg", "الفتح": "local:logos/fateh.svg", "الرياض": "local:logos/alriyadh.svg", "أبها": "local:logos/abha.svg", "الشباب": "local:logos/alshabab.svg", "كايرات": "local:logos/kairat.svg", "ميالبي": "local:logos/mjallby.svg", "أياكس أمستردام": "local:logos/ajax.png", "ثون": "local:logos/thun.png", "برايتون": "local:logos/brighton.png", "كرايوفا": "local:logos/craiova.png", "إيبيريا": "local:logos/iberia.svg", "خيتافي": "local:logos/getafe.png", "فرايبورغ": "local:logos/freiburg.png", "تفينتي أنشخيده": "local:logos/twente.png", "بوراك": "local:logos/borac.svg", "أتالانتا": "local:logos/atalanta.png", "سسكا صوفيا": "local:logos/cskasofia.svg", "طرابزون سبور": "local:logos/trabzonspor.png", "أولمبياكوس": "local:logos/olympiacos.svg", "ميلان": "local:logos/milan.png", "مارسيليا": "local:logos/marseille.png", "ليفسكي": "local:logos/levski.svg", "فيكتوريا بيلزن": "local:logos/plzen.png", "بنفيكا": "local:logos/benfica.png", "دينامو زغرب": "local:logos/dinamozagreb.svg", "باير ليفركوزن": "local:logos/leverkusen.png", "سالزبورغ": "local:logos/salzburg.png", "أرارات أرمينيا": "local:logos/ararat.svg", "سيلتا فيغو": "local:logos/celta.png", "بورنموث": "local:logos/bournemouth.png", "يوفنتوس": "local:logos/juventus.png", "ليون": "local:logos/lyon.png", "ليلستروم": "local:logos/lillestrom.png", "سبارتا براغ": "local:logos/sparta.png", "ألكمار": "local:logos/az.png", "كريستال بالاس": "local:logos/palace.png", "ريال سوسيداد": "local:logos/sociedad.png", "سندرلاند": "local:logos/sunderland.png", "بياليستوك": "local:logos/jagiellonia.svg", "هوفنهايم": "local:logos/hoffenheim.png", "شتورم غراتس": "local:logos/sturm.svg", "تورينسي": "local:logos/torreense.svg", "سيلتك": "local:logos/celtic.svg", "نيميخن": "local:logos/nec.png", "رين": "local:logos/rennes.svg", "أوفي كريت": "local:logos/ofi.svg", "أندرلخت": "local:logos/anderlecht.svg", "الخلود": "local:logos/kholood.svg", "الخليج": "local:logos/khaleej.svg", "الفيحاء": "local:logos/fayha.svg", "نوتنغهام": "local:logos/forest.svg", "تشيلسي": "local:logos/chelsea.svg", "راسينغ": "local:logos/racing.svg", "بريست": "local:logos/brest.svg", "باريس إف سي": "local:logos/parisfc.svg", "فيردر بريمن": "local:logos/werder.svg", "مونشنغلادباخ": "local:logos/gladbach.svg", "فينيزيا": "local:logos/venezia.svg", "بولونيا": "local:logos/bologna.svg", "نيقوسيا": "local:logos/omonia.svg", "الحزم": "local:logos/hazem.svg", "التعاون": "local:logos/taawoun.svg", "مانشستر يونايتد": "local:logos/manutd.svg", "ليدز يونايتد": "local:logos/leeds.svg", "كوفنتري سيتي": "local:logos/coventry.svg", "إبسويتش": "local:logos/ipswich.svg", "رايو فاليكانو": "local:logos/rayo.svg", "أتلتيك بلباو": "local:logos/athletic.png", "إلتشي": "local:logos/elche.png", "أتلتيكو مدريد": "local:logos/atletico.svg", "ألافيس": "local:logos/alaves.svg", "فروسينوني": "local:logos/frosinone.svg", "بارما": "local:logos/parma.svg", "تورينو": "local:logos/torino.svg", "لاتسيو": "local:logos/lazio.svg", "إنتر ميلان": "local:logos/inter.svg", "جنوى": "local:logos/genoa.svg", "هامبورغ": "local:logos/hamburg.svg", "بايرن ميونخ": "local:logos/bayern.svg", "ماينتس": "local:logos/mainz.svg", "يونيون برلين": "local:logos/union.svg", "بادربورن": "local:logos/paderborn.svg", "شالكه": "local:logos/schalke.svg", "شتوتغارت": "local:logos/stuttgart.svg", "فرانكفورت": "local:logos/frankfurt.svg", "أنجيه": "local:logos/angers.svg", "باريس سان جيرمان": "local:logos/psg.svg", "لوريان": "local:logos/lorient.svg", "لومان": "local:logos/lemans.svg", "ليل": "local:logos/lille.svg", "بالميراس": "local:logos/palmeiras.svg", "استوديانتس": "local:logos/estudiantes.svg", "ليفربول": "local:logos/liverpool.svg", "نيوكاسل": "local:logos/newcastle.svg", "فولهام": "local:logos/fulham.svg", "توتنهام": "local:logos/tottenham.svg", "ساسولو": "local:logos/sassuolo.svg", "روما": "local:logos/roma.svg", "موناكو": "local:logos/monaco.svg", "لاكورونيا": "local:logos/deportivo.svg", "برشلونة": "local:logos/barcelona.svg", "إشبيلية": "local:logos/sevilla.svg", "فنربخشة": "local:logos/fenerbahce.svg", "أرضروم": "local:logos/erzurum.svg", "ليتشي": "local:logos/lecce.svg", "كالياري": "local:logos/cagliari.svg", "بشكتاش": "local:logos/besiktas.png", "فاماليكاو": "local:logos/famalicao.svg", "إيطاليا": "local:logos/nt-italy.svg", "طاجيكستان": "local:logos/nt-tajikistan.svg", "كرواتيا": "local:logos/nt-croatia.svg", "الأوروغواي": "local:logos/nt-uruguay.svg", "البرازيل": "local:logos/nt-brazil.svg", "موزمبيق": "local:logos/nt-mozambique.svg", "بلجيكا": "local:logos/nt-belgium.svg", "السعودية": "local:logos/nt-saudi.svg", "المكسيك": "local:logos/nt-mexico.svg", "الأرجنتين": "local:logos/nt-argentina.svg", "إسبانيا": "local:logos/nt-spain.svg", "أوزبكستان": "local:logos/nt-uzbekistan.svg", "تشيلي": "local:logos/nt-chile.svg", "المغرب": "local:logos/nt-morocco.svg", "أيرلندا": "local:logos/nt-ireland.svg", "تولوز": "local:logos/toulouse.svg", "إسبانيول": "local:logos/espanyol.svg", "مولودية الجزائر": "local:logos/mcalger.svg", "الزمالك": "local:logos/zamalek.svg"};
+const LOGOS = {"الهلال": "local:logos/alhilal.jpg", "نفتشي": "local:logos/neftchi.svg", "الشمال": "local:logos/alshamal.svg", "الأهلي": "local:logos/alahli.svg", "العين": "local:logos/alain.svg", "استقلال": "local:logos/esteghlal.svg", "تراكتور": "local:logos/tractor.svg", "الوصل": "local:logos/alwasl.svg", "الاتحاد": "local:logos/alittihad.svg", "باختاكور": "local:logos/pakhtakor.svg", "القوة الجوية": "local:logos/alquwa.svg", "الغرافة": "local:logos/algharafa.svg", "برينتفورد": "local:logos/brentford.png", "إيفرتون": "local:logos/everton.png", "ليفانتي": "local:logos/levante.png", "التشي": "local:logos/elche.png", "مونزا": "local:logos/monza.png", "فيورنتينا": "local:logos/fiorentina.png", "شباب الأهلي": "local:logos/shababahli.svg", "القادسية": "local:logos/qadsiah.svg", "النصر": "local:logos/alnassr.svg", "السد": "local:logos/alsadd.svg", "غلطة سراي": "local:logos/galatasaray.png", "أستون فيلا": "local:logos/astonvilla.png", "بودو / غليمت": "local:logos/bodo.png", "لاسك لينتس": "local:logos/lask.png", "ريال مدريد": "local:logos/realmadrid.png", "أيندهوفن": "local:logos/psv.png", "مانشستر سيتي": "local:logos/mancity.png", "نابولي": "local:logos/napoli.png", "آرسنال": "local:logos/arsenal.png", "بوروسيا دورتموند": "local:logos/dortmund.png", "كومو": "local:logos/como.png", "أيك أثينا": "local:logos/aek.png", "فينورد": "local:logos/feyenoord.png", "بورتو": "local:logos/porto.png", "لايبزيغ": "local:logos/leipzig.png", "لانس": "local:logos/lens.png", "سلوفان": "local:logos/slovan.svg", "ريال بيتيس": "local:logos/betis.png", "إيست بنغال": "local:logos/eastbengal.svg", "الحسين": "local:logos/alhussein.svg", "الشرطة": "local:logos/alshorta.svg", "الزوراء": "local:logos/alzawraa.svg", "عجمان": "local:logos/ajman.svg", "الاتفاق": "local:logos/ettifaq.svg", "الدحيل": "local:logos/duhail.svg", "نيوم": "local:logos/neom.svg", "الفتح": "local:logos/fateh.svg", "الرياض": "local:logos/alriyadh.svg", "أبها": "local:logos/abha.svg", "الشباب": "local:logos/alshabab.svg", "كايرات": "local:logos/kairat.svg", "ميالبي": "local:logos/mjallby.svg", "أياكس أمستردام": "local:logos/ajax.png", "ثون": "local:logos/thun.png", "برايتون": "local:logos/brighton.png", "كرايوفا": "local:logos/craiova.png", "إيبيريا": "local:logos/iberia.svg", "خيتافي": "local:logos/getafe.png", "فرايبورغ": "local:logos/freiburg.png", "تفينتي أنشخيده": "local:logos/twente.png", "بوراك": "local:logos/borac.svg", "أتالانتا": "local:logos/atalanta.png", "سسكا صوفيا": "local:logos/cskasofia.svg", "طرابزون سبور": "local:logos/trabzonspor.png", "أولمبياكوس": "local:logos/olympiacos.svg", "ميلان": "local:logos/milan.png", "مارسيليا": "local:logos/marseille.png", "ليفسكي": "local:logos/levski.svg", "فيكتوريا بيلزن": "local:logos/plzen.png", "بنفيكا": "local:logos/benfica.png", "دينامو زغرب": "local:logos/dinamozagreb.svg", "باير ليفركوزن": "local:logos/leverkusen.png", "سالزبورغ": "local:logos/salzburg.png", "أرارات أرمينيا": "local:logos/ararat.svg", "سيلتا فيغو": "local:logos/celta.png", "بورنموث": "local:logos/bournemouth.png", "يوفنتوس": "local:logos/juventus.png", "ليون": "local:logos/lyon.png", "ليلستروم": "local:logos/lillestrom.png", "سبارتا براغ": "local:logos/sparta.png", "ألكمار": "local:logos/az.png", "كريستال بالاس": "local:logos/palace.png", "ريال سوسيداد": "local:logos/sociedad.png", "سندرلاند": "local:logos/sunderland.png", "بياليستوك": "local:logos/jagiellonia.svg", "هوفنهايم": "local:logos/hoffenheim.png", "شتورم غراتس": "local:logos/sturm.svg", "تورينسي": "local:logos/torreense.svg", "سيلتك": "local:logos/celtic.svg", "نيميخن": "local:logos/nec.png", "رين": "local:logos/rennes.svg", "أوفي كريت": "local:logos/ofi.svg", "أندرلخت": "local:logos/anderlecht.svg", "الخلود": "local:logos/kholood.svg", "الخليج": "local:logos/khaleej.svg", "الفيحاء": "local:logos/fayha.svg", "نوتنغهام": "local:logos/forest.svg", "تشيلسي": "local:logos/chelsea.svg", "راسينغ": "local:logos/racing.svg", "بريست": "local:logos/brest.svg", "باريس إف سي": "local:logos/parisfc.svg", "فيردر بريمن": "local:logos/werder.svg", "مونشنغلادباخ": "local:logos/gladbach.svg", "فينيزيا": "local:logos/venezia.svg", "بولونيا": "local:logos/bologna.svg", "نيقوسيا": "local:logos/omonia.svg", "الحزم": "local:logos/hazem.svg", "التعاون": "local:logos/taawoun.svg", "مانشستر يونايتد": "local:logos/manutd.svg", "ليدز يونايتد": "local:logos/leeds.svg", "كوفنتري سيتي": "local:logos/coventry.svg", "إبسويتش": "local:logos/ipswich.svg", "رايو فاليكانو": "local:logos/rayo.svg", "أتلتيك بلباو": "local:logos/athletic.png", "إلتشي": "local:logos/elche.png", "أتلتيكو مدريد": "local:logos/atletico.svg", "ألافيس": "local:logos/alaves.svg", "فروسينوني": "local:logos/frosinone.svg", "بارما": "local:logos/parma.svg", "تورينو": "local:logos/torino.svg", "لاتسيو": "local:logos/lazio.svg", "إنتر ميلان": "local:logos/inter.svg", "جنوى": "local:logos/genoa.svg", "هامبورغ": "local:logos/hamburg.svg", "بايرن ميونخ": "local:logos/bayern.svg", "ماينتس": "local:logos/mainz.svg", "يونيون برلين": "local:logos/union.svg", "بادربورن": "local:logos/paderborn.svg", "شالكه": "local:logos/schalke.svg", "شتوتغارت": "local:logos/stuttgart.svg", "فرانكفورت": "local:logos/frankfurt.svg", "أنجيه": "local:logos/angers.svg", "باريس سان جيرمان": "local:logos/psg.svg", "لوريان": "local:logos/lorient.svg", "لومان": "local:logos/lemans.svg", "ليل": "local:logos/lille.svg", "بالميراس": "local:logos/palmeiras.svg", "استوديانتس": "local:logos/estudiantes.svg", "ليفربول": "local:logos/liverpool.svg", "نيوكاسل": "local:logos/newcastle.svg", "فولهام": "local:logos/fulham.svg", "توتنهام": "local:logos/tottenham.svg", "ساسولو": "local:logos/sassuolo.svg", "روما": "local:logos/roma.svg", "موناكو": "local:logos/monaco.svg", "لاكورونيا": "local:logos/deportivo.svg", "برشلونة": "local:logos/barcelona.svg", "إشبيلية": "local:logos/sevilla.svg", "فنربخشة": "local:logos/fenerbahce.svg", "أرضروم": "local:logos/erzurum.svg", "ليتشي": "local:logos/lecce.svg", "كالياري": "local:logos/cagliari.svg", "بشكتاش": "local:logos/besiktas.png", "فاماليكاو": "local:logos/famalicao.svg", "إيطاليا": "local:logos/nt-italy.svg", "طاجيكستان": "local:logos/nt-tajikistan.svg", "كرواتيا": "local:logos/nt-croatia.svg", "الأوروغواي": "local:logos/nt-uruguay.svg", "البرازيل": "local:logos/nt-brazil.svg", "موزمبيق": "local:logos/nt-mozambique.svg", "بلجيكا": "local:logos/nt-belgium.svg", "السعودية": "local:logos/nt-saudi.svg", "المكسيك": "local:logos/nt-mexico.svg", "الأرجنتين": "local:logos/nt-argentina.svg", "إسبانيا": "local:logos/nt-spain.svg", "أوزبكستان": "local:logos/nt-uzbekistan.svg", "تشيلي": "local:logos/nt-chile.svg", "المغرب": "local:logos/nt-morocco.svg", "أيرلندا": "local:logos/nt-ireland.svg", "تولوز": "local:logos/toulouse.svg", "إسبانيول": "local:logos/espanyol.svg", "مولودية الجزائر": "local:logos/mcalger.svg", "الزمالك": "local:logos/zamalek.svg", "الفيصلي": "local:logos/faisaly.svg", "الدرعية": "local:logos/diriyah.svg"};
 const MATCH_MIN = 115; // مدة المباراة التقريبية بالدقائق
 /* 🌐 مصادر بث عامة مرخّصة يراها كل الزوار (HLS ‎.m3u8 عبر https فقط)
    المفتاح: اسم القناة كما في ch، أو "الفريق المضيف|الفريق الضيف" لمباراة بعينها.
@@ -499,7 +536,7 @@ function card(m,i){
       <div class="mid">${done?`<div class="score">${m.s[0]}<i>–</i>${m.s[1]}</div><span class="badge b-ft">انتهت · ${t}${p}</span>`:VIEW&&st==="end"?`<div class="score"><span class="tbd">– : –</span></div><span class="badge b-ft">بانتظار النتيجة</span>`:`<div class="time">${t}<small>${p}</small></div>${badge}`}${st==="up"?`<span class="countdown">${left(m)}</span>`:""}</div>
       <div class="team ${res[1]}">${crest(m.away)}<span>${esc(m.away)}${m.fav&&/الهلال|ريال مدريد|السعودية/.test(m.away)?" ⭐":""}</span></div>
     </div>
-    <div class="meta"><span class="pill ch">${ICON.tv}<span class="${/[a-z]/i.test(m.ch)?"en":""}">${esc(m.ch)}</span></span><span class="pill">${ICON.mic}${esc(m.com)}</span>${sourceFor(m)&&st!=="end"?`<button class="watch" data-key="${esc(keyOf(m))}">${ICON.play}مشاهدة</button>`:""}</div>
+    <div class="meta"><span class="pill ch">${ICON.tv}<span class="${/[a-z]/i.test(m.ch)?"en":""}">${esc(m.ch)}</span></span><span class="pill">${ICON.mic}${esc(m.com)}</span>${st!=="end"&&officialFor(m.ch)?`<a class="pill official" href="${officialFor(m.ch).u}" target="_blank" rel="noopener">${ICON.play}${officialFor(m.ch).n}</a>`:""}${sourceFor(m)&&st!=="end"?`<button class="watch" data-key="${esc(keyOf(m))}">${ICON.play}مشاهدة</button>`:""}</div>
   </article>`;
 }
 function render(){
@@ -557,6 +594,34 @@ function autoMatch(ch){
     if(s>bs){bs=s;best=c}}
   return best;
 }
+/* 📺 روابط المنصات الرسمية (بث قانوني) */
+const OFFICIAL=[[/bein/i,{n:"beIN CONNECT",u:"https://connect.bein.com/"}],[/starz/i,{n:"STARZPLAY",u:"https://starzplay.com/"}],[/شاهد|mbc/i,{n:"شاهد",u:"https://shahid.mbc.net/"}],[/ثمانية/,{n:"ثمانية",u:"https://thmanyah.com/"}],[/الكاس/,{n:"الكاس",u:"https://www.alkass.net/"}],[/شاشا/,{n:"شاشا",u:"https://shasha.app/"}]];
+const officialFor=ch=>{for(const[re,v]of OFFICIAL)if(re.test(ch))return v;return null};
+/* 🔗 مشاركة / نسخ / حفظ */
+const toast=t=>{const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)};
+const PAGE_URL="https://abu00salman.com/matches";
+function scheduleText(){
+  const lines=[`⚽ مباريات ${hDay.textContent} — ${fmtDay()}`,""];
+  for(const l of LEAGUES){lines.push(`🏆 ${l.name} (${l.round})`);
+    for(const m of [...l.matches].sort((a,b)=>a.time.localeCompare(b.time))){const[t,pp]=to12(m.time);
+      lines.push(Array.isArray(m.s)?`• ${m.home} ${m.s[0]}-${m.s[1]} ${m.away}`:`• ${m.home} × ${m.away} | ${t} ${pp} | 📺 ${m.ch} | 🎙️ ${m.com}`)}
+    lines.push("")}
+  lines.push("التوقيت بتوقيت مكة المكرمة","🔗 "+PAGE_URL);return lines.join("\n");
+}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+tShare.onclick=async()=>{const d={title:document.title,text:`⚽ مباريات ${hDay.textContent} مع القنوات والمعلقين`,url:PAGE_URL};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}else toast(await copyText(PAGE_URL)?"✅ تم نسخ رابط الصفحة":"تعذّر النسخ")};
+tCopy.onclick=async()=>toast(await copyText(scheduleText())?"✅ تم نسخ الجدول — الصقه في أي مكان":"تعذّر النسخ");
+let h2c=null;const loadH2C=()=>h2c||(h2c=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=()=>res(window.html2canvas);s.onerror=()=>{h2c=null;rej()};document.head.appendChild(s)}));
+tSave.onclick=async()=>{toast("⏳ جارٍ تجهيز الصورة…");
+  try{const H=await loadH2C();const el=document.querySelector("main")||document.body;
+    const bg=getComputedStyle(document.body).backgroundColor;
+    const c=await H(el,{backgroundColor:bg&&bg!=="rgba(0, 0, 0, 0)"?bg:"#0a0c10",scale:2,useCORS:true,ignoreElements:n=>n.classList&&(n.classList.contains("tools")||n.classList.contains("toast"))});
+    const blob=await new Promise(r=>c.toBlob(r,"image/png"));const name=`matches-${DAY}.png`;
+    const file=new File([blob],name,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:document.title});return}catch(e){}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("✅ تم حفظ الصورة");
+  }catch(e){toast("تعذّر إنشاء الصورة — سيُفتح الحفظ كـ PDF");setTimeout(()=>print(),600)}};
 function sourceFor(m){
   const pub=PUBLIC_SOURCES[keyOf(m)]||PUBLIC_SOURCES[m.ch];
   if(manualMap[keyOf(m)])return{label:"مصدري الخاص",url:manualMap[keyOf(m)],priv:true};
